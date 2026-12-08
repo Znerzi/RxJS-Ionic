@@ -1,0 +1,26 @@
+<ion-header>
+  <ion-toolbar color="primary"><ion-title>Product CRUD</ion-title>
+    <ion-buttons slot="end"><ion-button routerLink="/products/new">Add</ion-button></ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="refresh($event)"><ion-refresher-content></ion-refresher-content></ion-refresher>
+  <div class="page-shell">
+    <section class="intro"><ion-icon name="cube-outline"></ion-icon><div><h1>Inventory</h1><p>Angular + RxJS + PHP + MySQL</p></div></section>
+    <ion-searchbar [formControl]="searchControl" placeholder="Search product name..." debounce="0"></ion-searchbar>
+    @if (loading) { <div class="state"><ion-spinner></ion-spinner><p>Loading from MySQL…</p></div> }
+    @if (errorMessage) { <div class="error-box">{{ errorMessage }}</div> }
+    @if (products$ | async; as products) {
+      @if (!loading && products.length === 0 && !errorMessage) { <div class="state"><h2>No products yet</h2><p>Tap Add to create the first record.</p></div> }
+      <ion-list lines="none">
+        @for (product of products; track product.id) {
+          <ion-card><ion-card-header><div class="card-heading"><div><ion-card-title>{{ product.name }}</ion-card-title><ion-card-subtitle>Product #{{ product.id }}</ion-card-subtitle></div><ion-chip color="primary">Qty: {{ product.quantity }}</ion-chip></div></ion-card-header>
+            <ion-card-content><p>{{ product.description || 'No description' }}</p><strong>{{ product.price | currency:'PHP':'symbol':'1.2-2' }}</strong>
+              <div class="actions"><ion-button fill="outline" [routerLink]="['/products', product.id, 'edit']"><ion-icon slot="start" name="create-outline"></ion-icon>Edit</ion-button><ion-button fill="clear" color="danger" (click)="confirmDelete(product.id, product.name)"><ion-icon slot="start" name="trash-outline"></ion-icon>Delete</ion-button></div>
+            </ion-card-content></ion-card>
+        }
+      </ion-list>
+    }
+  </div>
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end"><ion-fab-button routerLink="/products/new" aria-label="Add product"><ion-icon name="add"></ion-icon></ion-fab-button></ion-fab>
+</ion-content>
