@@ -4,7 +4,8 @@
   @if (isLoading) { <div class="loading"><ion-spinner></ion-spinner> Loading record…</div> }
   @if (serverError) { <div class="error-box">{{ serverError }}</div> }
   <form [formGroup]="form" (ngSubmit)="submit()">
-    <ion-item>< && form.controls.name.invalid) { <ion-note color="danger">Name is required (maximum 120 characters).</ion-note> }
+    <ion-item><ion-input label="Product name *" labelPlacement="stacked" formControlName="name" placeholder="Example: Mechanical keyboard"></ion-input></ion-item>
+    @if (form.controls.name. && form.controls.name.invalid) { <ion-note color="danger">Name is required (maximum 120 characters).</ion-note> }
     <ion-item><ion-textarea label="Description" labelPlacement="stacked" formControlName="description" rows="4" placeholder="What is this product?"></ion-textarea></ion-item>
     <div class="number-grid"><div><ion-item><ion-input type="number" label="Price (PHP) *" labelPlacement="stacked" formControlName="price" min="0" step="0.01"></ion-input></ion-item>
       @if (form.controls.price.touched && form.controls.price.invalid) { <ion-note color="danger">Enter zero or a positive price.</ion-note> }</div>
